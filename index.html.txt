@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お子様の「生きる力」を育むための保護者向けガイド</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- フォントの読み込み -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- カスタムスタイルシートの読み込み (新しく分離) -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-6xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-2">お子様の「生きる力」を育むために</h1>
+            <p class="text-lg text-gray-600">遺伝と環境の視点から考える、保護者向けインタラクティブガイド</p>
+        </header>
+
+        <nav class="bg-white/70 backdrop-blur-md sticky top-4 z-10 rounded-xl calm-shadow mb-12 py-2 px-4">
+            <ul class="flex items-center justify-center space-x-2 md:space-x-6 text-sm md:text-base">
+                <li><a href="#introduction" class="text-gray-600 hover:text-gray-900 font-medium py-2 px-3 rounded-lg transition-colors">はじめに</a></li>
+                <li><a href="#explorer" class="text-gray-600 hover:text-gray-900 font-medium py-2 px-3 rounded-lg transition-colors">性格の探求</a></li>
+                <li><a href="#nurture" class="text-gray-600 hover:text-gray-900 font-medium py-2 px-3 rounded-lg transition-colors">育める力</a></li>
+                <li><a href="#summary" class="text-gray-600 hover:text-gray-900 font-medium py-2 px-3 rounded-lg transition-colors">まとめ</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section id="introduction" class="mb-16 scroll-mt-24">
+                <div class="bg-white rounded-2xl calm-shadow-lg p-8 md:p-12 text-center">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">お子様の個性、深く理解しませんか？</h2>
+                    <p class="text-gray-700 leading-relaxed max-w-3xl mx-auto">
+                        学力だけでなく、やり抜く力、協調性、立ち直る力といった「非認知能力」が、お子様の将来の幸せに大きく関わることが分かっています。これらの力は、生まれ持った性格（遺伝）と、日々の関わり（環境）の両方から形作られます。このガイドでは、どちらの影響が大きいのかを分かりやすく解説し、保護者の皆様がお子様の個性を理解し、その子に合ったサポートをするためのヒントを提供します。変えにくい部分を「受け入れ」、伸ばせる部分を「育む」視点を見つけていきましょう。
+                    </p>
+                </div>
+            </section>
+
+            <section id="explorer" class="mb-16 scroll-mt-24">
+                <h2 class="text-2xl font-bold text-center text-gray-800 mb-8">インタラクティブ性格探求ツール</h2>
+                <p class="text-center text-gray-600 mb-10 max-w-3xl mx-auto">お子様の性格の土台を理解するために、心理学で広く使われる「ビッグファイブ」理論を見てみましょう。下の５つのボタンをクリックして、それぞれの特性と、遺伝と環境がどの程度影響するかを確認してみてください。</p>
+                <div class="bg-white rounded-2xl calm-shadow-lg p-6 md:p-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                        <div class="flex flex-col">
+                            <div id="trait-buttons" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 mb-6">
+                                <button data-trait="openness" class="trait-btn p-3 rounded-lg bg-gray-200 text-gray-700 font-semibold calm-shadow active">開放性</button>
+                                <button data-trait="conscientiousness" class="trait-btn p-3 rounded-lg bg-gray-200 text-gray-700 font-semibold calm-shadow">誠実性</button>
+                                <button data-trait="extraversion" class="trait-btn p-3 rounded-lg bg-gray-200 text-gray-700 font-semibold calm-shadow">外向性</button>
+                                <button data-trait="agreeableness" class="trait-btn p-3 rounded-lg bg-gray-200 text-gray-700 font-semibold calm-shadow">協調性</button>
+                                <button data-trait="neuroticism" class="trait-btn p-3 rounded-lg bg-gray-200 text-gray-700 font-semibold calm-shadow">神経症的傾向</button>
+                            </div>
+                            <div id="trait-info" class="bg-gray-50 rounded-lg p-6">
+                                <h3 id="trait-title" class="text-xl font-bold text-gray-800 mb-2"></h3>
+                                <p id="trait-description" class="text-gray-700 mb-4"></p>
+                                <p id="trait-implication" class="text-sm text-gray-600 italic"></p>
+                            </div>
+                        </div>
+                        <div class="w-full max-w-xs mx-auto">
+                           <canvas id="trait-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="nature" class="mb-16 scroll-mt-24">
+                <h2 class="text-2xl font-bold text-center text-gray-800 mb-8">受け入れ、サポートする力</h2>
+                <p class="text-center text-gray-600 mb-10 max-w-3xl mx-auto">遺伝の影響が比較的大きく、変えるのが難しいとされる側面です。これらは「良い/悪い」ではなく、お子様の個性そのもの。無理に変えようとせず、特性を理解し、その子が過ごしやすい環境を整えることが大切です。</p>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-2xl calm-shadow-lg p-8">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">外向性 vs 内向性 <span class="text-sm font-normal">(遺伝の影響: 比較的高い)</span></h3>
+                        <div class="text-gray-700 space-y-3">
+                           <p><strong class="text-gray-800">どう見える？:</strong><br>活発で多くの友人といるのを好むか（外向的）、一人や少人数で静かに過ごすことでエネルギーを充電するか（内向的）。</p>
+                           <p><strong class="text-gray-800">サポートのヒント:</strong><br>内向的な子に無理に集団活動を強制せず、一人の時間を尊重する。外向的な子には、安全な範囲で人との交流の機会を設ける。どちらのタイプも、その子なりのエネルギー回復法を認めてあげましょう。</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl calm-shadow-lg p-8">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4 text-center">神経症的傾向 (感情の安定性) <span class="text-sm font-normal">(遺伝の影響: 比較的高い)</span></h3>
+                        <div class="text-gray-700 space-y-3">
+                           <p><strong class="text-gray-800">どう見える？:</strong><br>些細なことで不安になったり、ストレスを感じやすいか（傾向が高い）、落ち着いていて情緒が安定しているか（傾向が低い）。</p>
+                           <p><strong class="text-gray-800">サポートのヒント:</strong><br>不安を感じやすい子には、気持ちを言葉にさせて共感し、「大丈夫だよ」という安心感を与える。失敗を過度に恐れないよう、挑戦を褒め、結果だけでなくプロセスを評価することが大切です。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="nurture" class="mb-16 scroll-mt-24">
+                <h2 class="text-2xl font-bold text-center text-gray-800 mb-8">日々の関わりで、共に育む力</h2>
+                <p class="text-center text-gray-600 mb-10 max-w-3xl mx-auto">環境や経験によって大きく伸ばすことができる側面です。これらは「スキル」に近く、日々の生活の中での声かけや習慣づくりを通して、意識的に育てていくことができます。カードをクリックして、具体的な育み方を見てみましょう。</p>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <div class="skill-card perspective-[1000px] h-64 cursor-pointer">
+                        <div class="skill-card-inner relative w-full h-full">
+                            <div class="skill-card-front absolute w-full h-full bg-white rounded-2xl calm-shadow-lg p-6 flex flex-col justify-center items-center text-center">
+                                <div class="text-4xl mb-3"></div>
+                                <h3 class="text-xl font-bold text-gray-800">誠実性・やり抜く力</h3>
+                                <p class="text-gray-500 mt-2">（クリックして詳細を見る）</p>
+                            </div>
+                            <div class="skill-card-back absolute w-full h-full bg-gray-700 text-white rounded-2xl calm-shadow-lg p-6 flex flex-col justify-center">
+                                <h4 class="font-bold mb-2">育むヒント</h4>
+                                <ul class="list-disc list-inside text-sm space-y-2">
+                                    <li>小さな約束（「5分だけ片付けよう」など）を守る経験を積ませる。</li>
+                                    <li>目標を細かく分け、達成感を味わわせる。</li>
+                                    <li>結果だけでなく、努力した過程を具体的に褒める。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skill-card perspective-[1000px] h-64 cursor-pointer">
+                        <div class="skill-card-inner relative w-full h-full">
+                            <div class="skill-card-front absolute w-full h-full bg-white rounded-2xl calm-shadow-lg p-6 flex flex-col justify-center items-center text-center">
+                                <div class="text-4xl mb-3"></div>
+                                <h3 class="text-xl font-bold text-gray-800">協調性・思いやり</h3>
+                                <p class="text-gray-500 mt-2">（クリックして詳細を見る）</p>
+                            </div>
+                            <div class="skill-card-back absolute w-full h-full bg-gray-700 text-white rounded-2xl calm-shadow-lg p-6 flex flex-col justify-center">
+                                <h4 class="font-bold mb-2">育むヒント</h4>
+                                <ul class="list-disc list-inside text-sm space-y-2">
+                                    <li>「ありがとう」「ごめんなさい」を親が見本を見せる。</li>
+                                    <li>相手の気持ちを想像させる声かけをする。「〜されたら、どう思うかな？」</li>
+                                    <li>家族会議など、人の意見を聞く場を設ける。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card perspective-[1000px] h-64 cursor-pointer">
+                        <div class="skill-card-inner relative w-full h-full">
+                            <div class="skill-card-front absolute w-full h-full bg-white rounded-2xl calm-shadow-lg p-6 flex flex-col justify-center items-center text-center">
+                                <div class="text-4xl mb-3"></div>
+                                <h3 class="text-xl font-bold text-gray-800">開放性・知的好奇心</h3>
+                                <p class="text-gray-500 mt-2">（クリックして詳細を見る）</p>
+                            </div>
+                            <div class="skill-card-back absolute w-full h-full bg-gray-700 text-white rounded-2xl calm-shadow-lg p-6 flex flex-col justify-center">
+                                <h4 class="font-bold mb-2">育むヒント</h4>
+                                <ul class="list-disc list-inside text-sm space-y-2">
+                                    <li>子どもの「なぜ？」に一緒に向き合い、図鑑やネットで調べる。</li>
+                                    <li>美術館や科学館、自然の中など、新しい体験の機会を作る。</li>
+                                    <li>親自身の好奇心旺盛な姿を見せる。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-card perspective-[1000px] h-64 cursor-pointer">
+                        <div class="skill-card-inner relative w-full h-full">
+                            <div class="skill-card-front absolute w-full h-full bg-white rounded-2xl calm-shadow-lg p-6 flex flex-col justify-center items-center text-center">
+                                <div class="text-4xl mb-3"></div>
+                                <h3 class="text-xl font-bold text-gray-800">心の回復力 (レジリエンス)</h3>
+                                <p class="text-gray-500 mt-2">（クリックして詳細を見る）</p>
+                            </div>
+                            <div class="skill-card-back absolute w-full h-full bg-gray-700 text-white rounded-2xl calm-shadow-lg p-6 flex flex-col justify-center">
+                                <h4 class="font-bold mb-2">育むヒント</h4>
+                                <ul class="list-disc list-inside text-sm space-y-2">
+                                    <li>失敗は学びの機会だと伝える。「ここから何が分かったかな？」</li>
+                                    <li>自分で問題を解決する機会を与える（過保護にしない）。</li>
+                                    <li>楽観性（物事の良い面を見る力）や自己効力感（やればできるという感覚）を育む。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="summary" class="scroll-mt-24">
+                <h2 class="text-2xl font-bold text-center text-gray-800 mb-8">まとめ：遺伝と環境の影響度</h2>
+                <p class="text-center text-gray-600 mb-10 max-w-3xl mx-auto">このグラフは、各特性に対する遺伝の影響度（遺伝率）の一般的な目安を示しています。遺伝率が高いほど個性の「土台」として強く、低いほど環境による「伸びしろ」が大きいと考えることができます。ただし、これはあくまで平均的な傾向であり、環境との相互作用によって可能性は無限に広がります。</p>
+                <div class="bg-white rounded-2xl calm-shadow-lg p-6 md:p-8">
+                    <div class="chart-container h-96 md:h-[450px]">
+                        <canvas id="summary-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-16 pt-8 border-t border-gray-200">
+            <p class="text-gray-500 text-sm">&copy; 2025 保護者向け教育リソース. この資料は一般的な情報提供を目的としており、専門的な診断や助言に代わるものではありません。</p>
+        </footer>
+
+    </div>
+
+    <!-- JavaScriptファイルの読み込み (新しく分離) -->
+    <script src="script.js"></script>
+</body>
+</html>

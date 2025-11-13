@@ -1,0 +1,199 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const traitData = {
+        openness: {
+            title: '開放性 (新しいことへの好奇心)',
+            description: '知的好奇心、芸術や新しい経験への関心の高さを示します。想像力豊かで、変化を好む傾向があります。',
+            implication: '遺伝と環境の両方が影響しますが、特に幼少期の多様な経験が好奇心を育てます。',
+            values: [40, 60]
+        },
+        conscientiousness: {
+            title: '誠実性 (真面目さ・責任感)',
+            description: '自己規律、責任感、計画性に関連します。目標達成のためにコツコツ努力できる力です。',
+            implication: '遺伝的素質もありますが、生活習慣や学習習慣の形成といった後天的な影響で大きく伸びます。',
+            values: [35, 65]
+        },
+        extraversion: {
+            title: '外向性 (社交性・活発さ)',
+            description: '人との交流を楽しみ、刺激を求める傾向の強さです。活発で、集団の中にいることを好みます。',
+            implication: '遺伝的な影響が比較的強く、生まれ持ったエネルギーレベルが関わります。',
+            values: [50, 50]
+        },
+        agreeableness: {
+            title: '協調性 (優しさ・協力性)',
+            description: '他人への共感、思いやり、協力的な態度を示します。周りの人と円滑な関係を築く力です。',
+            implication: '家庭内でのコミュニケーションや思いやりのある手本など、環境からの影響で大きく育まれます。',
+            values: [30, 70]
+        },
+        neuroticism: {
+            title: '神経症的傾向 (感情の安定性)',
+            description: '不安、心配、気分の変動しやすさなど、ネガティブな感情の感じやすさに関連します。',
+            implication: '遺伝的な影響が比較的強いですが、安心できる環境やストレス対処法を学ぶことでコントロール可能です。',
+            values: [55, 45]
+        }
+    };
+
+    const traitTitle = document.getElementById('trait-title');
+    const traitDescription = document.getElementById('trait-description');
+    const traitImplication = document.getElementById('trait-implication');
+    const traitChartCtx = document.getElementById('trait-chart').getContext('2d');
+    let traitChart;
+
+    function updateTraitDisplay(trait) {
+        const data = traitData[trait];
+        traitTitle.textContent = data.title;
+        traitDescription.textContent = data.description;
+        traitImplication.textContent = data.implication;
+
+        if (traitChart) {
+            traitChart.destroy();
+        }
+
+        traitChart = new Chart(traitChartCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['遺伝の影響', '環境・経験の影響'],
+                datasets: [{
+                    data: data.values,
+                    backgroundColor: ['#A0AEC0', '#FBBF24'],
+                    borderColor: '#FDFBF8',
+                    borderWidth: 4,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '60%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: {
+                                size: 14,
+                                family: "'Noto Sans JP', sans-serif"
+                            },
+                            color: '#4A4A4A',
+                            padding: 20
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed !== null) {
+                                    label += context.parsed + '%';
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    const traitButtons = document.getElementById('trait-buttons');
+    traitButtons.addEventListener('click', (e) => {
+        if (e.target.tagName === 'BUTTON') {
+            traitButtons.querySelectorAll('button').forEach(btn => btn.classList.remove('active'));
+            e.target.classList.add('active');
+            const selectedTrait = e.target.dataset.trait;
+            updateTraitDisplay(selectedTrait);
+        }
+    });
+
+    updateTraitDisplay('openness');
+
+    const skillCards = document.querySelectorAll('.skill-card');
+    skillCards.forEach(card => {
+        card.addEventListener('click', () => {
+            card.classList.toggle('flipped');
+        });
+        
+        const iconPlaceholder = card.querySelector('.skill-card-front div');
+        const titleText = card.querySelector('h3').textContent;
+        let iconChar = '🌟';
+        if (titleText.includes('誠実性')) iconChar = '🎯';
+        if (titleText.includes('協調性')) iconChar = '🤝';
+        if (titleText.includes('開放性')) iconChar = '💡';
+        if (titleText.includes('回復力')) iconChar = '🌱';
+        iconPlaceholder.textContent = iconChar;
+    });
+    
+    const summaryChartCtx = document.getElementById('summary-chart').getContext('2d');
+    new Chart(summaryChartCtx, {
+        type: 'bar',
+        data: {
+            labels: ['神経症的傾向 (感情)', '外向性 (社交性)', '開放性 (好奇心)', '誠実性 (やり抜く力)', '協調性 (思いやり)'],
+            datasets: [{
+                label: '遺伝の影響度 (目安)',
+                data: [55, 50, 40, 35, 30],
+                backgroundColor: [
+                    '#F87171',
+                    '#FBBF24',
+                    '#34D399',
+                    '#60A5FA',
+                    '#A78BFA'
+                ],
+                borderRadius: 6,
+                borderWidth: 0
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: {
+                    beginAtZero: true,
+                    max: 100,
+                    grid: {
+                        color: '#E5E7EB'
+                    },
+                    ticks: {
+                        callback: function(value) {
+                            return value + '%'
+                        }
+                    }
+                },
+                y: {
+                   grid: {
+                        display: false
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                },
+                title: {
+                    display: true,
+                    text: '遺伝の影響が強い ◀︎ === ▶︎ 環境の影響が強い',
+                    position: 'bottom',
+                    padding: {
+                        top: 10
+                    }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return ` 遺伝の影響: 約${context.raw}%`;
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+
+});
